@@ -1,0 +1,221 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  background-color: #f1f4f9;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Header & Icon Placement */
+.app-header {
+  background: #ffffff;
+  padding: 16px 48px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.logo {
+  font-size: 22px;
+  font-weight: 700;
+  color: #1a1a1a;
+}
+
+.icons-group {
+  display: flex;
+  align-items: center;
+  gap: 36px;
+}
+
+/* Relative Positioning Context */
+.icon-wrapper {
+  position: relative;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.main-icon {
+  font-size: 28px;
+  color: #333333;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.icon-wrapper:hover .main-icon {
+  color: #000000;
+  transform: scale(1.05);
+}
+
+/* Absolute Positioning for Badges */
+.badge {
+  position: absolute;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 10px;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  transition: transform 0.2s ease;
+}
+
+.badge-cart {
+  top: -8px;
+  right: -10px;
+  background-color: #ff0000;
+}
+
+.badge-bell {
+  top: -6px;
+  right: -6px;
+  background-color: #ff3b00;
+  border: 2px solid #ffffff;
+}
+
+.badge.hidden {
+  display: none;
+}
+
+/* Dropdown Menus */
+.dropdown {
+  display: none;
+  position: absolute;
+  top: 45px;
+  right: 0;
+  width: 290px;
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+  border: 1px solid #ebebeb;
+  z-index: 100;
+  overflow: hidden;
+}
+
+.dropdown.active {
+  display: block;
+}
+
+.dropdown-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+  border-bottom: 1px solid #f0f0f0;
+  background: #fafafa;
+}
+
+.dropdown-header h4 {
+  font-size: 14px;
+  color: #222;
+}
+
+.clear-btn {
+  background: none;
+  border: none;
+  font-size: 12px;
+  color: #ff3b00;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.dropdown-list {
+  list-style: none;
+  max-height: 220px;
+  overflow-y: auto;
+}
+
+.dropdown-list li {
+  padding: 12px 16px;
+  font-size: 13px;
+  color: #444;
+  border-bottom: 1px solid #f7f7f7;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.dropdown-list li i {
+  color: #22c55e;
+}
+
+/* Interactive Controls Section */
+.content-area {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.control-card {
+  background: #ffffff;
+  padding: 36px 40px;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+  max-width: 520px;
+  width: 100%;
+  text-align: center;
+}
+
+.control-card h2 {
+  font-size: 22px;
+  color: #111827;
+  margin-bottom: 10px;
+}
+
+.control-card p {
+  font-size: 14px;
+  color: #6b7280;
+  margin-bottom: 28px;
+  line-height: 1.5;
+}
+
+.btn-group {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.action-btn {
+  flex: 1;
+  padding: 12px 16px;
+  border-radius: 8px;
+  border: none;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.add-btn {
+  background-color: #2563eb;
+  color: #ffffff;
+}
+
+.add-btn:hover {
+  background-color: #1d4ed8;
+}
+
+.remove-btn {
+  background-color: #e5e7eb;
+  color: #374151;
+}
+
+.remove-btn:hover {
+  background-color: #d1d5db;
+}

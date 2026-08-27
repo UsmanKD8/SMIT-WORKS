@@ -1,0 +1,369 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Roboto', sans-serif;
+}
+
+body {
+  background-color: #f2f2f2;
+  color: #313131;
+}
+
+/* 1. Global Top Bar */
+.global-bar {
+  background-color: #232323;
+  color: #ffffff;
+  font-size: 13px;
+  padding: 8px 0;
+}
+
+.global-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.global-logo {
+  color: #cccccc;
+  text-decoration: none;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.user-account a {
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* 2. Main Pokémon Navigation Bar */
+.main-header {
+  background-color: #ffffff;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.main-nav {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  overflow-x: auto;
+}
+
+.nav-tab {
+  flex: 1;
+  min-width: 150px;
+  text-align: center;
+  padding: 16px 10px;
+  text-decoration: none;
+  color: #4dad5b;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  border-bottom: 5px solid transparent;
+  transition: all 0.2s ease;
+}
+
+.nav-tab i {
+  font-size: 20px;
+}
+
+.nav-tab span {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #313131;
+}
+
+/* Tab Active / Border Colors matching Pokemon.com */
+.nav-tab.pokedex { border-bottom-color: #e3350d; }
+.nav-tab.video-games { border-bottom-color: #ee6b2f; }
+.nav-tab.tcg { border-bottom-color: #e6bc2f; }
+.nav-tab.animation { border-bottom-color: #4dad5b; }
+.nav-tab.events { border-bottom-color: #30a7d7; }
+.nav-tab.news { border-bottom-color: #1b53ba; }
+
+.nav-tab.active, .nav-tab:hover {
+  background-color: #f7f7f7;
+}
+
+.nav-tab.video-games.active {
+  border-bottom: 5px solid #ee6b2f;
+  background-color: #ee6b2f;
+}
+
+.nav-tab.video-games.active span,
+.nav-tab.video-games.active i {
+  color: #ffffff;
+}
+
+/* 3. Section Title & Filters */
+.page-body {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 20px 70px;
+}
+
+.section-title-banner {
+  margin-bottom: 28px;
+}
+
+.section-title-banner h1 {
+  font-size: 32px;
+  font-weight: 900;
+  color: #313131;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.section-title-banner p {
+  font-size: 15px;
+  color: #616161;
+  margin-top: 6px;
+}
+
+.filter-bar {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 34px;
+  flex-wrap: wrap;
+}
+
+.filter-pill {
+  padding: 8px 20px;
+  border-radius: 20px;
+  border: none;
+  background-color: #e0e0e0;
+  color: #313131;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.filter-pill:hover,
+.filter-pill.active {
+  background-color: #ee6b2f;
+  color: #ffffff;
+}
+
+/* 4. Game & App Cards Grid */
+.games-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.game-card {
+  background-color: #ffffff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.game-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+}
+
+.thumb-container {
+  position: relative;
+  width: 100%;
+  height: 200px;
+}
+
+.thumb-container img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.platform-badge {
+  position: absolute;
+  bottom: 12px;
+  left: 12px;
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #ffffff;
+  text-transform: uppercase;
+}
+
+.platform-badge.switch { background-color: #e60012; }
+.platform-badge.mobile { background-color: #30a7d7; }
+.platform-badge.cross { background-color: #6c5ce7; }
+
+.game-info {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.release-date {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #919191;
+  margin-bottom: 6px;
+}
+
+.game-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: #313131;
+  margin-bottom: 10px;
+  line-height: 1.3;
+}
+
+.game-desc {
+  font-size: 13px;
+  color: #616161;
+  line-height: 1.6;
+  margin-bottom: 20px;
+  flex: 1;
+}
+
+.details-btn {
+  display: inline-block;
+  text-align: center;
+  background-color: #30a7d7;
+  color: #ffffff;
+  text-decoration: none;
+  padding: 10px 0;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  transition: background-color 0.2s ease;
+}
+
+.details-btn:hover {
+  background-color: #1b82ad;
+}
+
+/* 5. Pokémon Style Footer */
+.pokemon-footer {
+  background-color: #1f1f1f;
+  color: #ffffff;
+  padding: 50px 0 30px;
+}
+
+.footer-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.footer-columns {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 30px;
+  border-bottom: 1px solid #333333;
+  padding-bottom: 40px;
+}
+
+.footer-col h3 {
+  font-size: 15px;
+  font-weight: 700;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+  color: #f2f2f2;
+}
+
+.footer-col ul {
+  list-style: none;
+}
+
+.footer-col ul li {
+  margin-bottom: 10px;
+}
+
+.footer-col ul li a {
+  color: #a4a4a4;
+  text-decoration: none;
+  font-size: 13px;
+  transition: color 0.2s ease;
+}
+
+.footer-col ul li a:hover {
+  color: #ffffff;
+}
+
+.social-icons {
+  display: flex;
+  gap: 14px;
+}
+
+.social-icons a {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background-color: #313131;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  transition: background-color 0.2s ease;
+}
+
+.social-icons a:hover {
+  background-color: #ee6b2f;
+}
+
+.footer-bottom {
+  padding-top: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.legal-links {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.legal-links a {
+  color: #a4a4a4;
+  text-decoration: none;
+  font-size: 12px;
+}
+
+.legal-links a:hover {
+  text-decoration: underline;
+}
+
+.copyright {
+  font-size: 11px;
+  color: #777777;
+  line-height: 1.5;
+}
+
+/* Responsiveness */
+@media (max-width: 960px) {
+  .games-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .games-grid {
+    grid-template-columns: 1fr;
+  }
+}

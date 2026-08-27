@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Interactive Notification & Cart System</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Top Navigation Header -->
+  <header class="app-header">
+    <div class="logo">StoreHub</div>
+
+    <div class="icons-group">
+      <!-- Notification Icon Wrapper -->
+      <div class="icon-wrapper" id="bellWrapper">
+        <i class="fa-solid fa-bell main-icon"></i>
+        <span class="badge badge-bell" id="bellBadge">2</span>
+        
+        <!-- Dropdown Menu -->
+        <div class="dropdown" id="bellDropdown">
+          <div class="dropdown-header">
+            <h4>Notifications</h4>
+            <button class="clear-btn" id="clearNotifs">Mark all read</button>
+          </div>
+          <ul class="dropdown-list" id="notifList">
+            <li><i class="fa-solid fa-circle-check"></i> Order #1042 has been dispatched.</li>
+            <li><i class="fa-solid fa-tag"></i> 20% discount applied to your account.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Cart Icon Wrapper -->
+      <div class="icon-wrapper" id="cartWrapper">
+        <i class="fa-solid fa-cart-shopping main-icon"></i>
+        <span class="badge badge-cart" id="cartBadge">3</span>
+
+        <!-- Dropdown Menu -->
+        <div class="dropdown" id="cartDropdown">
+          <div class="dropdown-header">
+            <h4>My Cart</h4>
+            <button class="clear-btn" id="clearCart">Clear Cart</button>
+          </div>
+          <ul class="dropdown-list" id="cartList">
+            <li><span>Wireless Headphones</span> <strong>$59.99</strong></li>
+            <li><span>Mechanical Keyboard</span> <strong>$89.00</strong></li>
+            <li><span>USB-C Hub Multiport</span> <strong>$24.50</strong></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Interactive Controls Section -->
+  <main class="content-area">
+    <div class="control-card">
+      <h2>Live Testing Controls</h2>
+      <p>Click buttons niche badges real-time update karne ke liye ya upar icons par click karke menu toggle karein:</p>
+
+      <div class="btn-group">
+        <button class="action-btn add-btn" id="addCartBtn">+ Add Item to Cart</button>
+        <button class="action-btn remove-btn" id="removeCartBtn">- Remove Cart Item</button>
+      </div>
+
+      <div class="btn-group">
+        <button class="action-btn add-btn" id="addNotifBtn">+ Trigger Notification</button>
+        <button class="action-btn remove-btn" id="removeNotifBtn">- Dismiss Notification</button>
+      </div>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CTG Apparel | Premium Urban Clothing Store</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #111827;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --bg-light: #f9fafb;
+      --card-bg: #ffffff;
+      --text-main: #1f2937;
+      --text-muted: #6b7280;
+      --border-color: #e5e7eb;
+      --badge-red: #ef4444;
+      --badge-green: #10b981;
+      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.04);
+      --shadow-md: 0 10px 25px rgba(0, 0, 0, 0.08);
+      --transition: all 0.25s ease;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-light);
+      color: var(--text-main);
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* 1. Promo Announcement Bar */
+    .announcement-bar {
+      background-color: var(--primary);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 500;
+      text-align: center;
+      padding: 8px 16px;
+      letter-spacing: 0.5px;
+    }
+
+    .announcement-bar span {
+      color: #93c5fd;
+      font-weight: 700;
+    }
+
+    /* 2. Header & Navigation */
+    .main-header {
+      background: #ffffff;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      border-bottom: 1px solid var(--border-color);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .nav-wrapper {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 75px;
+    }
+
+    .brand-logo {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--primary);
+      text-decoration: none;
+      letter-spacing: 1px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .brand-logo span {
+      background: var(--accent);
+      color: #ffffff;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 14px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-main);
+      font-size: 15px;
+      font-weight: 600;
+      transition: var(--transition);
+      position: relative;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--accent);
+    }
+
+    .nav-links a.active::after {
+      content: '';
+      position: absolute;
+      bottom: -6px;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: var(--accent);
+      border-radius: 2px;
+    }
+
+    .header-icons {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .icon-btn {
+      position: relative;
+      color: var(--primary);
+      font-size: 19px;
+      text-decoration: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .icon-btn:hover {
+      color: var(--accent);
+    }
+
+    .badge-count {
+      position: absolute;
+      top: -8px;
+      right: -10px;
+      background-color: var(--badge-red);
+      color: #ffffff;
+      font-size: 10px;
+      font-weight: 700;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* 3. Hero Section */
+    .hero-banner {
+      background: linear-gradient(rgba(17, 24, 39, 0.65), rgba(17, 24, 39, 0.65)),
+                  url('https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+      padding: 100px 0;
+      color: #ffffff;
+      text-align: center;
+    }
+
+    .hero-content {
+      max-width: 750px;
+      margin: 0 auto;
+    }
+
+    .hero-tag {
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(8px);
+      padding: 6px 16px;
+      border-radius: 30px;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      display: inline-block;
+      margin-bottom: 18px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
+    .hero-content h1 {
+      font-size: 46px;
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 16px;
+    }
+
+    .hero-content p {
+      font-size: 16px;
+      color: #e5e7eb;
+      margin-bottom: 28px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 28px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      transition: var(--transition);
+      border: none;
+    }
+
+    .btn-primary {
+      background-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-hover);
+    }
+
+    .btn-secondary {
+      background-color: #ffffff;
+      color: var(--primary);
+    }
+
+    .btn-secondary:hover {
+      background-color: #f3f4f6;
+    }
+
+    /* 4. Category Filter Tabs */
+    .filter-section {
+      padding: 50px 0 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .section-title h2 {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .section-title p {
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    .category-pills {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .pill-btn {
+      padding: 8px 18px;
+      border-radius: 20px;
+      border: 1px solid var(--border-color);
+      background: #ffffff;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .pill-btn:hover,
+    .pill-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    /* 5. Product Grid (CSS Grid & Flexbox) */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+      margin-bottom: 70px;
+    }
+
+    .product-card {
+      background: var(--card-bg);
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border-color);
+      display: flex;
+      flex-direction: column;
+      transition: var(--transition);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .product-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .image-container {
+      position: relative;
+      width: 100%;
+      height: 280px;
+      background-color: #f3f4f6;
+      overflow: hidden;
+    }
+
+    .image-container img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+
+    .product-card:hover .image-container img {
+      transform: scale(1.05);
+    }
+
+    .product-tag {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: #ffffff;
+    }
+
+    .tag-sale { background-color: var(--badge-red); }
+    .tag-new { background-color: var(--badge-green); }
+    .tag-hot { background-color: #f59e0b; }
+
+    .wishlist-btn {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: #ffffff;
+      border: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+      transition: var(--transition);
+    }
+
+    .wishlist-btn:hover {
+      color: var(--badge-red);
+      transform: scale(1.1);
+    }
+
+    .card-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .category-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      margin-bottom: 4px;
+    }
+
+    .product-name {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 6px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .rating {
+      font-size: 12px;
+      color: #fbbf24;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      margin-bottom: 12px;
+    }
+
+    .rating span {
+      color: var(--text-muted);
+      font-size: 11px;
+    }
+
+    .price-and-action {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: auto;
+      padding-top: 10px;
+      border-top: 1px solid #f3f4f6;
+    }
+
+    .prices {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .current-price {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .old-price {
+      font-size: 12px;
+      color: var(--text-muted);
+      text-decoration: line-through;
+    }
+
+    .add-cart-btn {
+      background-color: var(--primary);
+      color: #ffffff;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: var(--transition);
+    }
+
+    .add-cart-btn:hover {
+      background-color: var(--accent);
+    }
+
+    /* 6. Footer */
+    .main-footer {
+      background-color: var(--primary);
+      color: #ffffff;
+      padding: 60px 0 24px;
+    }
+
+    .footer-columns {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1.5fr;
+      gap: 40px;
+      margin-bottom: 40px;
+    }
+
+    .footer-col h4 {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 18px;
+      color: #f9fafb;
+    }
+
+    .footer-col p {
+      font-size: 13px;
+      color: #9ca3af;
+      margin-bottom: 18px;
+      line-height: 1.6;
+    }
+
+    .footer-col ul {
+      list-style: none;
+    }
+
+    .footer-col ul li {
+      margin-bottom: 10px;
+    }
+
+    .footer-col ul li a {
+      color: #9ca3af;
+      text-decoration: none;
+      font-size: 13px;
+      transition: var(--transition);
+    }
+
+    .footer-col ul li a:hover {
+      color: #ffffff;
+      padding-left: 4px;
+    }
+
+    .newsletter-box {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .newsletter-box input {
+      flex: 1;
+      padding: 10px 14px;
+      border-radius: 6px;
+      border: 1px solid #374151;
+      background: #1f2937;
+      color: #ffffff;
+      font-size: 13px;
+      outline: none;
+    }
+
+    .newsletter-box button {
+      padding: 10px 16px;
+      background: var(--accent);
+      border: none;
+      border-radius: 6px;
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid #374151;
+      padding-top: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: #9ca3af;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* Responsiveness */
+    @media (max-width: 1024px) {
+      .product-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .footer-columns {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+      }
+      .product-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .hero-content h1 {
+        font-size: 32px;
+      }
+      .footer-columns {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .product-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero-buttons {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Announcement Bar -->
+  <aside class="announcement-bar">
+    ⚡ Mid-Season Clearance Sale: Flat <strong>40% OFF</strong> on all Streetwear Collections! Use Code: <span>CTG40</span>
+  </aside>
+
+  <!-- Header Section -->
+  <header class="main-header">
+    <div class="container nav-wrapper">
+      <a href="#" class="brand-logo">CTG <span>CLOTHES</span></a>
+
+      <nav>
+        <ul class="nav-links">
+          <li><a href="#" class="active">Home</a></li>
+          <li><a href="#">Men's Wear</a></li>
+          <li><a href="#">Women's Wear</a></li>
+          <li><a href="#">Hoodies & Sweats</a></li>
+          <li><a href="#">Accessories</a></li>
+          <li><a href="#">Sale</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-icons">
+        <button class="icon-btn" title="Search"><i class="fa-solid fa-magnifying-glass"></i></button>
+        <button class="icon-btn" title="Wishlist">
+          <i class="fa-regular fa-heart"></i>
+          <span class="badge-count">2</span>
+        </button>
+        <button class="icon-btn" title="Cart">
+          <i class="fa-solid fa-bag-shopping"></i>
+          <span class="badge-count">3</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero-banner">
+    <div class="container hero-content">
+      <span class="hero-tag">NEW ARRIVALS 2026</span>
+      <h1>Upgrade Your Daily Aesthetic</h1>
+      <p>Premium minimalist streetwear, oversized fits, and timeless everyday essentials designed for comfort and modern style.</p>
+      <div class="hero-buttons">
+        <a href="#shop" class="btn btn-primary">Shop Streetwear</a>
+        <a href="#shop" class="btn btn-secondary">Explore Catalog</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Store Content -->
+  <main class="container" id="shop">
+
+    <!-- Filters Row -->
+    <div class="filter-section">
+      <div class="section-title">
+        <h2>Trending Collection</h2>
+        <p>Curated picks from our top seasonal catalog</p>
+      </div>
+
+      <div class="category-pills">
+        <button class="pill-btn active">All Items</button>
+        <button class="pill-btn">Oversized Tees</button>
+        <button class="pill-btn">Hoodies & Jackets</button>
+        <button class="pill-btn">Cargo Pants</button>
+        <button class="pill-btn">Caps & Beanies</button>
+      </div>
+    </div>
+
+    <!-- Product Grid -->
+    <div class="product-grid">
+
+      <!-- Item 1 -->
+      <article class="product-card">
+        <div class="image-container">
+          <img src="https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=500&q=80" alt="Heavyweight Hoodie">
+          <span class="product-tag tag-sale">25% OFF</span>
+          <button class="wishlist-btn" title="Add to Wishlist"><i class="fa-regular fa-heart"></i></button>
+        </div>
+        <div class="card-body">
+          <span class="category-label">Hoodies</span>
+          <h3 class="product-name">Heavyweight Boxy Fleece Hoodie</h3>
+          <div class="rating">
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star-half-stroke"></i>
+            <span>(4.8)</span>
+          </div>
+          <div class="price-and-action">
+            <div class="prices">
+              <span class="current-price">$45.00</span>
+              <span class="old-price">$60.00</span>
+            </div>
+            <button class="add-cart-btn"><i class="fa-solid fa-plus"></i> Add</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Item 2 -->
+      <article class="product-card">
+        <div class="image-container">
+          <img src="https://images.unsplash.com/photo-1521572267360-ee0c2909d518?auto=format&fit=crop&w=500&q=80" alt="White Graphic Tee">
+          <span class="product-tag tag-new">NEW</span>
+          <button class="wishlist-btn" title="Add to Wishlist"><i class="fa-regular fa-heart"></i></button>
+        </div>
+        <div class="card-body">
+          <span class="category-label">T-Shirts</span>
+          <h3 class="product-name">Vintage Acid-Wash Oversized Tee</h3>
+          <div class="rating">
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <span>(5.0)</span>
+          </div>
+          <div class="price-and-action">
+            <div class="prices">
+              <span class="current-price">$28.00</span>
+            </div>
+            <button class="add-cart-btn"><i class="fa-solid fa-plus"></i> Add</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Item 3 -->
+      <article class="product-card">
+        <div class="image-container">
+          <img src="https://images.unsplash.com/photo-1548883354-7622d03aca27?auto=format&fit=crop&w=500&q=80" alt="Utility Cargo Pants">
+          <span class="product-tag tag-hot">HOT</span>
+          <button class="wishlist-btn" title="Add to Wishlist"><i class="fa-regular fa-heart"></i></button>
+        </div>
+        <div class="card-body">
+          <span class="category-label">Bottoms</span>
+          <h3 class="product-name">Tactical Relaxed Fit Cargo Pants</h3>
+          <div class="rating">
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-regular fa-star"></i>
+            <span>(4.2)</span>
+          </div>
+          <div class="price-and-action">
+            <div class="prices">
+              <span class="current-price">$54.00</span>
+            </div>
+            <button class="add-cart-btn"><i class="fa-solid fa-plus"></i> Add</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Item 4 -->
+      <article class="product-card">
+        <div class="image-container">
+          <img src="https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=500&q=80" alt="Denim Jacket">
+          <span class="product-tag tag-sale">15% OFF</span>
+          <button class="wishlist-btn" title="Add to Wishlist"><i class="fa-regular fa-heart"></i></button>
+        </div>
+        <div class="card-body">
+          <span class="category-label">Jackets</span>
+          <h3 class="product-name">Classic Distressed Denim Jacket</h3>
+          <div class="rating">
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <span>(4.9)</span>
+          </div>
+          <div class="price-and-action">
+            <div class="prices">
+              <span class="current-price">$68.00</span>
+              <span class="old-price">$80.00</span>
+            </div>
+            <button class="add-cart-btn"><i class="fa-solid fa-plus"></i> Add</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Item 5 -->
+      <article class="product-card">
+        <div class="image-container">
+          <img src="https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?auto=format&fit=crop&w=500&q=80" alt="Black Crewneck">
+          <span class="product-tag tag-new">NEW</span>
+          <button class="wishlist-btn" title="Add to Wishlist"><i class="fa-regular fa-heart"></i></button>
+        </div>
+        <div class="card-body">
+          <span class="category-label">Sweatshirts</span>
+          <h3 class="product-name">Monochrome Oversized Crewneck</h3>
+          <div class="rating">
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star-half-stroke"></i>
+            <span>(4.7)</span>
+          </div>
+          <div class="price-and-action">
+            <div class="prices">
+              <span class="current-price">$39.00</span>
+            </div>
+            <button class="add-cart-btn"><i class="fa-solid fa-plus"></i> Add</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Item 6 -->
+      <article class="product-card">
+        <div class="image-container">
+          <img src="https://images.unsplash.com/photo-1588850561407-ed78c282e89b?auto=format&fit=crop&w=500&q=80" alt="Embroidered Cap">
+          <button class="wishlist-btn" title="Add to Wishlist"><i class="fa-regular fa-heart"></i></button>
+        </div>
+        <div class="card-body">
+          <span class="category-label">Accessories</span>
+          <h3 class="product-name">CTG Embroidered Dad Hat</h3>
+          <div class="rating">
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <span>(5.0)</span>
+          </div>
+          <div class="price-and-action">
+            <div class="prices">
+              <span class="current-price">$18.00</span>
+            </div>
+            <button class="add-cart-btn"><i class="fa-solid fa-plus"></i> Add</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Item 7 -->
+      <article class="product-card">
+        <div class="image-container">
+          <img src="https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=500&q=80" alt="Casual Shirt">
+          <span class="product-tag tag-sale">30% OFF</span>
+          <button class="wishlist-btn" title="Add to Wishlist"><i class="fa-regular fa-heart"></i></button>
+        </div>
+        <div class="card-body">
+          <span class="category-label">Shirts</span>
+          <h3 class="product-name">Striped Linen Button-Down Shirt</h3>
+          <div class="rating">
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-regular fa-star"></i>
+            <span>(4.0)</span>
+          </div>
+          <div class="price-and-action">
+            <div class="prices">
+              <span class="current-price">$32.00</span>
+              <span class="old-price">$46.00</span>
+            </div>
+            <button class="add-cart-btn"><i class="fa-solid fa-plus"></i> Add</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Item 8 -->
+      <article class="product-card">
+        <div class="image-container">
+          <img src="https://images.unsplash.com/photo-1552902865-b72c031ac5ea?auto=format&fit=crop&w=500&q=80" alt="Windbreaker Jacket">
+          <span class="product-tag tag-hot">HOT</span>
+          <button class="wishlist-btn" title="Add to Wishlist"><i class="fa-regular fa-heart"></i></button>
+        </div>
+        <div class="card-body">
+          <span class="category-label">Jackets</span>
+          <h3 class="product-name">Waterproof Technical Windbreaker</h3>
+          <div class="rating">
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star-half-stroke"></i>
+            <span>(4.6)</span>
+          </div>
+          <div class="price-and-action">
+            <div class="prices">
+              <span class="current-price">$75.00</span>
+            </div>
+            <button class="add-cart-btn"><i class="fa-solid fa-plus"></i> Add</button>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="main-footer">
+    <div class="container footer-columns">
+      <div class="footer-col">
+        <a href="#" class="brand-logo" style="color:#fff;">CTG <span>CLOTHES</span></a>
+        <p style="margin-top:12px;">CTG Clothes is a contemporary urban fashion brand focused on premium quality fabric, functional streetwear silhouettes, and sustainable manufacturing.</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Customer Support</h4>
+        <ul>
+          <li><a href="#">Order Tracking</a></li>
+          <li><a href="#">Shipping Policy</a></li>
+          <li><a href="#">Returns & Exchanges</a></li>
+          <li><a href="#">Size Guidelines</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Explore CTG</h4>
+        <ul>
+          <li><a href="#">About Brand</a></li>
+          <li><a href="#">Sustainability</a></li>
+          <li><a href="#">Store Locator</a></li>
+          <li><a href="#">Affiliate Program</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Newsletter</h4>
+        <p>Subscribe to get special discount alerts and first look at seasonal drops.</p>
+        <div class="newsletter-box">
+          <input type="email" placeholder="Your email address">
+          <button type="button">Join</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>© 2026 CTG Clothes Inc. All rights reserved.</p>
+      <p>Designed with CSS Flexbox & Grid</p>
+    </div>
+  </footer>
+
+</body>
+</html>

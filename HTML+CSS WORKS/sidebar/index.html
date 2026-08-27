@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simple Sidebar Menu</title>
+  <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background-color: #dceaff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .sidebar {
+      width: 250px;
+      height: 540px;
+      background: #ffffff;
+      border-radius: 18px;
+      padding: 24px 16px;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+    }
+
+    .sidebar-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 0 10px 22px;
+    }
+
+    .sidebar-header .toggle-btn {
+      font-size: 22px;
+      color: #1a1a1a;
+      cursor: pointer;
+    }
+
+    .sidebar-header .logo-name {
+      font-size: 18px;
+      font-weight: 600;
+      color: #1a1a1a;
+    }
+
+    .sidebar-content {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      height: 100%;
+    }
+
+    .nav-links, .bottom-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .sidebar-content li a {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-decoration: none;
+      padding: 10px 14px;
+      border-radius: 10px;
+      color: #4a4a4a;
+      font-size: 14px;
+      font-weight: 500;
+      transition: all 0.2s ease;
+    }
+
+    .sidebar-content li a i {
+      font-size: 19px;
+    }
+
+    .sidebar-content li:hover:not(.active) a {
+      background: #f0f4ff;
+      color: #3b71fe;
+    }
+
+    .sidebar-content li.active a {
+      background: #3b71fe;
+      color: #ffffff;
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="sidebar">
+    <div class="sidebar-header">
+      <i class="bx bx-menu toggle-btn"></i>
+      <span class="logo-name">Codinglab</span>
+    </div>
+
+    <div class="sidebar-content">
+      <ul class="nav-links">
+        <li class="active">
+          <a href="#">
+            <i class="bx bx-home-alt"></i>
+            <span class="link-name">Dashboard</span>
+          </a>
+        </li>
+        <li>
+          <a href="#">
+            <i class="bx bx-grid-alt"></i>
+            <span class="link-name">Projects</span>
+          </a>
+        </li>
+        <li>
+          <a href="#">
+            <i class="bx bx-bell"></i>
+            <span class="link-name">Notifications</span>
+          </a>
+        </li>
+        <li>
+          <a href="#">
+            <i class="bx bx-pie-chart-alt"></i>
+            <span class="link-name">Analytics</span>
+          </a>
+        </li>
+        <li>
+          <a href="#">
+            <i class="bx bx-heart"></i>
+            <span class="link-name">Likes</span>
+          </a>
+        </li>
+        <li>
+          <a href="#">
+            <i class="bx bx-wallet"></i>
+            <span class="link-name">Wallets</span>
+          </a>
+        </li>
+        <li>
+          <a href="#">
+            <i class="bx bx-chat"></i>
+            <span class="link-name">Messages</span>
+          </a>
+        </li>
+      </ul>
+
+      <ul class="bottom-links">
+        <li>
+          <a href="#">
+            <i class="bx bx-log-out"></i>
+            <span class="link-name">Logout</span>
+          </a>
+        </li>
+        <li>
+          <a href="#">
+            <i class="bx bx-cog"></i>
+            <span class="link-name">Settings</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </nav>
+
+</body>
+</html>

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Notes App - Auth & LocalStorage</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- 1 & 2. Login View (Shown if not logged in) -->
+  <section class="auth-section" id="loginPage">
+    <div class="auth-card">
+      <div class="auth-header">
+        <i class="fa-solid fa-note-sticky logo-icon"></i>
+        <h2>Welcome Back</h2>
+        <p>Enter your email to access your personal notes</p>
+      </div>
+
+      <form id="loginForm">
+        <div class="form-group">
+          <label for="userEmail">Email Address</label>
+          <div class="input-wrapper">
+            <i class="fa-solid fa-envelope"></i>
+            <input type="email" id="userEmail" placeholder="name@example.com" required>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block">
+          <i class="fa-solid fa-right-to-bracket"></i> Login / Continue
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- 1 & 4. Home Page & Notes UI (Shown if logged in) -->
+  <section class="home-section hidden" id="homePage">
+    <!-- Navbar with user email & logout -->
+    <header class="app-nav">
+      <div class="nav-brand">
+        <i class="fa-solid fa-note-sticky"></i> NotesHub
+      </div>
+      <div class="nav-user">
+        <span class="user-greeting">Logged in as: <strong id="displayUserEmail"></strong></span>
+        <button class="btn btn-outline-danger" id="logoutBtn">
+          <i class="fa-solid fa-arrow-right-from-bracket"></i> Logout
+        </button>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <!-- Create Note Card Form -->
+      <div class="card create-note-card">
+        <h3><i class="fa-solid fa-pen"></i> Add New Note</h3>
+        <form id="noteForm">
+          <div class="form-group">
+            <input type="text" id="noteTitle" placeholder="Note title..." required>
+          </div>
+          <div class="form-group">
+            <textarea id="noteDescription" rows="3" placeholder="Write your note details here..." required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary">
+            <i class="fa-solid fa-plus"></i> Save Note
+          </button>
+        </form>
+      </div>
+
+      <!-- 6. Display Notes Grid -->
+      <div class="notes-header">
+        <h3>Your Saved Notes (<span id="notesCount">0</span>)</h3>
+      </div>
+      <div class="notes-grid" id="notesContainer">
+        <!-- Notes dynamically rendered here -->
+      </div>
+    </main>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>

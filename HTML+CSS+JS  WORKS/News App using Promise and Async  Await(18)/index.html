@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GlobalPulse - US & International Bilateral Relations Live</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Top Global Header -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <div class="logo">
+        <i class="fa-solid fa-earth-americas"></i>
+        <span>Global<strong>Relations</strong> Live</span>
+      </div>
+
+      <div class="search-box">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="text" id="searchInput" placeholder="Search bilateral treaties, conflicts, trade sanctions...">
+      </div>
+
+      <div class="feed-controls">
+        <div class="status-badge">
+          <span class="pulse-dot"></span>
+          <span id="refreshTimer">Auto-sync: 30s</span>
+        </div>
+        <button class="manual-refresh-btn" id="manualRefreshBtn" title="Sync Realtime Stream">
+          <i class="fa-solid fa-rotate"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Navigation: General Streams vs US Bilateral Relations -->
+  <nav class="category-bar">
+    <div class="container cat-container">
+      <!-- Standard Categories -->
+      <button class="cat-pill active" data-type="general" data-key="world"><i class="fa-solid fa-globe"></i> Global Headlines</button>
+      <button class="cat-pill" data-type="general" data-key="technology"><i class="fa-solid fa-microchip"></i> Tech & AI</button>
+      <button class="cat-pill" data-type="general" data-key="economy"><i class="fa-solid fa-chart-line"></i> Global Economy</button>
+      
+      <div class="divider"></div>
+
+      <!-- Dedicated US Foreign Relations Section -->
+      <div class="relations-label"><i class="fa-solid fa-handshake-angle"></i> US Relations With:</div>
+      <button class="cat-pill relation-pill" data-type="relation" data-key="china" data-tag="Tension & Trade"><i class="fa-solid fa-shield-halved"></i> US-China</button>
+      <button class="cat-pill relation-pill" data-type="relation" data-key="russia" data-tag="Geopolitical Conflict"><i class="fa-solid fa-radiation"></i> US-Russia</button>
+      <button class="cat-pill relation-pill" data-type="relation" data-key="southasia" data-tag="Strategic & Trade"><i class="fa-solid fa-flag"></i> US-Pak / India</button>
+      <button class="cat-pill relation-pill" data-type="relation" data-key="mideast" data-tag="Diplomatic & Energy"><i class="fa-solid fa-oil-well"></i> US-Middle East</button>
+      <button class="cat-pill relation-pill" data-type="relation" data-key="europe" data-tag="NATO & Strategic Ally"><i class="fa-solid fa-handshake"></i> US-Europe (NATO)</button>
+      <button class="cat-pill relation-pill" data-type="relation" data-key="latam" data-tag="Border & Trade"><i class="fa-solid fa-mountain-sun"></i> US-Latin America</button>
+    </div>
+  </nav>
+
+  <!-- Main Feed Area -->
+  <main class="container feed-container">
+    
+    <!-- Dynamic Headline Banner -->
+    <div class="feed-header">
+      <div>
+        <div class="heading-row">
+          <h2 id="sectionHeading">Global Headlines & Diplomatic Affairs</h2>
+          <span class="relation-badge-tag" id="relationTag">All Bilateral Corridors</span>
+        </div>
+        <span class="last-sync" id="lastSyncTime">Connecting live feeds...</span>
+      </div>
+      <span class="count-badge" id="articleCount">Syncing dispatches...</span>
+    </div>
+
+    <!-- Loading State -->
+    <div class="loader" id="loader">
+      <div class="spinner"></div>
+      <p>Fetching real-time diplomatic dispatches & breaking global updates...</p>
+    </div>
+
+    <!-- Real-time Cards Grid -->
+    <div class="news-grid" id="newsGrid"></div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

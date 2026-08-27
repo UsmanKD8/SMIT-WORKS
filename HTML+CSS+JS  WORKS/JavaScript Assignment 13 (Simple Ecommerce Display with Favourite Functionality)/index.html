@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JS Assignment 13 - Product Store & Favorites</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Top Navigation Header -->
+  <header class="navbar">
+    <div class="container nav-content">
+      <div class="logo">
+        <i class="fa-solid fa-bag-shopping"></i> QuickShop
+      </div>
+
+      <!-- Search & Filters -->
+      <div class="search-box">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="text" id="searchInput" placeholder="Search products...">
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="nav-actions">
+        <button class="nav-btn" id="favToggleBtn">
+          <i class="fa-solid fa-heart"></i>
+          <span>Favorites</span>
+          <span class="badge" id="favCount">0</span>
+        </button>
+
+        <button class="nav-btn" id="cartToggleBtn">
+          <i class="fa-solid fa-cart-shopping"></i>
+          <span>Cart</span>
+          <span class="badge" id="cartCount">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Store Layout -->
+  <main class="container page-layout">
+    
+    <!-- Category Filter Bar -->
+    <div class="filter-wrapper">
+      <div class="category-buttons" id="categoryContainer">
+        <button class="filter-btn active" data-category="all">All Items</button>
+        <button class="filter-btn" data-category="men's clothing">Men's Fashion</button>
+        <button class="filter-btn" data-category="women's clothing">Women's Fashion</button>
+        <button class="filter-btn" data-category="jewelery">Jewelry</button>
+        <button class="filter-btn" data-category="electronics">Electronics</button>
+      </div>
+      <span class="item-status" id="itemCountDisplay">Loading items...</span>
+    </div>
+
+    <!-- Products Grid -->
+    <div class="products-grid" id="productsGrid">
+      <!-- Injected via JavaScript -->
+    </div>
+
+  </main>
+
+  <!-- Favorites Slide-out Modal / Drawer -->
+  <div class="drawer-overlay" id="favDrawerOverlay">
+    <div class="drawer-panel" id="favDrawer">
+      <div class="drawer-header">
+        <h3><i class="fa-solid fa-heart" style="color:#ef4444;"></i> Wishlist & Favorites</h3>
+        <button class="close-drawer" id="closeFavDrawer"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="drawer-body" id="favItemsList">
+        <p class="empty-msg">No favorites added yet.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cart Slide-out Modal / Drawer -->
+  <div class="drawer-overlay" id="cartDrawerOverlay">
+    <div class="drawer-panel" id="cartDrawer">
+      <div class="drawer-header">
+        <h3><i class="fa-solid fa-cart-shopping" style="color:#2563eb;"></i> Shopping Cart</h3>
+        <button class="close-drawer" id="closeCartDrawer"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="drawer-body" id="cartItemsList">
+        <p class="empty-msg">Your cart is currently empty.</p>
+      </div>
+      <div class="drawer-footer">
+        <div class="cart-total-row">
+          <span>Total:</span>
+          <strong id="cartTotalPrice">$0.00</strong>
+        </div>
+        <button class="btn-checkout" id="checkoutBtn">Proceed to Checkout</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

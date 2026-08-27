@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JavaScript Rich Text Editor</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="editor-card">
+    <div class="editor-header">
+      <h2><i class="fa-solid fa-pen-to-square"></i> JS Text Editor</h2>
+      <span class="badge">Assignment 12</span>
+    </div>
+
+    <!-- Toolbar Controls -->
+    <div class="toolbar">
+      <!-- Font Family -->
+      <select id="fontName" class="tool-select" title="Font Family">
+        <option value="Arial">Arial</option>
+        <option value="Poppins" selected>Poppins</option>
+        <option value="Georgia">Georgia</option>
+        <option value="Courier New">Courier New</option>
+        <option value="Times New Roman">Times New Roman</option>
+        <option value="Verdana">Verdana</option>
+      </select>
+
+      <!-- Font Size -->
+      <select id="fontSize" class="tool-select" title="Font Size">
+        <option value="1">Small</option>
+        <option value="3" selected>Normal</option>
+        <option value="5">Large</option>
+        <option value="7">Extra Large</option>
+      </select>
+
+      <div class="divider"></div>
+
+      <!-- Basic Formatting -->
+      <button class="tool-btn" data-command="bold" title="Bold"><i class="fa-solid fa-bold"></i></button>
+      <button class="tool-btn" data-command="italic" title="Italic"><i class="fa-solid fa-italic"></i></button>
+      <button class="tool-btn" data-command="underline" title="Underline"><i class="fa-solid fa-underline"></i></button>
+      <button class="tool-btn" data-command="strikeThrough" title="Strikethrough"><i class="fa-solid fa-strikethrough"></i></button>
+
+      <div class="divider"></div>
+
+      <!-- Alignment -->
+      <button class="tool-btn" data-command="justifyLeft" title="Align Left"><i class="fa-solid fa-align-left"></i></button>
+      <button class="tool-btn" data-command="justifyCenter" title="Align Center"><i class="fa-solid fa-align-center"></i></button>
+      <button class="tool-btn" data-command="justifyRight" title="Align Right"><i class="fa-solid fa-align-right"></i></button>
+      <button class="tool-btn" data-command="justifyFull" title="Justify"><i class="fa-solid fa-align-justify"></i></button>
+
+      <div class="divider"></div>
+
+      <!-- Lists & Extras -->
+      <button class="tool-btn" data-command="insertUnorderedList" title="Bullet List"><i class="fa-solid fa-list-ul"></i></button>
+      <button class="tool-btn" data-command="insertOrderedList" title="Numbered List"><i class="fa-solid fa-list-ol"></i></button>
+      <button class="tool-btn" data-command="createLink" title="Insert Link"><i class="fa-solid fa-link"></i></button>
+      <button class="tool-btn" data-command="unlink" title="Remove Link"><i class="fa-solid fa-link-slash"></i></button>
+
+      <div class="divider"></div>
+
+      <!-- Colors -->
+      <div class="color-picker-wrapper" title="Text Color">
+        <label for="foreColor"><i class="fa-solid fa-font"></i></label>
+        <input type="color" id="foreColor" value="#111827">
+      </div>
+
+      <div class="color-picker-wrapper" title="Highlight Color">
+        <label for="hiliteColor"><i class="fa-solid fa-highlighter"></i></label>
+        <input type="color" id="hiliteColor" value="#ffffff">
+      </div>
+
+      <div class="divider"></div>
+
+      <!-- History & Reset -->
+      <button class="tool-btn" data-command="undo" title="Undo"><i class="fa-solid fa-rotate-left"></i></button>
+      <button class="tool-btn" data-command="redo" title="Redo"><i class="fa-solid fa-rotate-right"></i></button>
+      <button class="tool-btn clear-btn" id="clearEditor" title="Clear Content"><i class="fa-solid fa-trash-can"></i></button>
+    </div>
+
+    <!-- Editable Content Area -->
+    <div id="editor" class="editor-area" contenteditable="true" spellcheck="true">
+      <h3>Welcome to Rich Text Editor!</h3>
+      <p>Yahan aap text likh kar <b>Bold</b>, <i>Italic</i>, font family, color, ya alignment switch kar sakte hain.</p>
+    </div>
+
+    <!-- Status Bar (Word & Char Counter) -->
+    <div class="editor-footer">
+      <div class="stats">
+        <span>Words: <strong id="wordCount">0</strong></span>
+        <span>Characters: <strong id="charCount">0</strong></span>
+      </div>
+      <button class="download-btn" id="downloadBtn"><i class="fa-solid fa-download"></i> Save as TXT</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

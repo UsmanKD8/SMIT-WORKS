@@ -1,0 +1,255 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  background-color: #e5e5f0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+/* 1. Mobile Phone Mockup */
+.mobile-frame {
+  width: 100%;
+  max-width: 360px;
+  height: 680px;
+  background-color: #ffffff;
+  border-radius: 40px;
+  box-shadow: 0 25px 50px -12px rgba(50, 50, 93, 0.25), 0 0 0 10px #1e222d;
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 2. Top App Header */
+.app-header {
+  padding: 28px 24px 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  z-index: 10;
+}
+
+.location-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+}
+
+.loc-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.loc-icon {
+  font-size: 14px;
+  color: #94a3b8;
+}
+
+.city-name {
+  font-size: 17px;
+  font-weight: 700;
+  color: #1e293b;
+}
+
+.date-text {
+  font-size: 12px;
+  color: #94a3b8;
+  font-weight: 500;
+  margin-top: 2px;
+}
+
+.menu-btn {
+  background: none;
+  border: none;
+  font-size: 16px;
+  color: #94a3b8;
+  cursor: pointer;
+  padding: 6px;
+  transition: color 0.2s ease;
+}
+
+.menu-btn:hover {
+  color: #1e293b;
+}
+
+/* Search Dropdown */
+.search-overlay {
+  position: absolute;
+  top: 75px;
+  left: 20px;
+  right: 20px;
+  background: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+  padding: 8px 12px;
+  z-index: 20;
+  display: none;
+}
+
+.search-overlay.active {
+  display: block;
+}
+
+.search-overlay form {
+  display: flex;
+  gap: 8px;
+}
+
+.search-overlay input {
+  flex: 1;
+  border: none;
+  outline: none;
+  font-size: 14px;
+  padding: 6px;
+}
+
+.search-overlay button {
+  background: #2563eb;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 12px;
+  cursor: pointer;
+}
+
+/* 3. Weather Art / Main Graphic */
+.weather-art {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.icon-blob {
+  width: 140px;
+  height: 140px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.3s ease;
+}
+
+.weather-main-icon {
+  font-size: 88px;
+  filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.08));
+}
+
+/* Weather Art Specific Colors */
+.theme-sun { color: #f59e0b; }
+.theme-rain { color: #64748b; }
+.theme-cloud { color: #38bdf8; }
+.theme-night { color: #facc15; }
+
+/* 4. Bottom Weather Info Card */
+.bottom-card {
+  margin: 14px;
+  border-radius: 30px;
+  padding: 24px 20px 28px;
+  transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+.temperature-block {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.temp-display {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  line-height: 1;
+}
+
+.temp-display h1 {
+  font-size: 64px;
+  font-weight: 800;
+  letter-spacing: -2px;
+}
+
+.degree-symbol {
+  font-size: 32px;
+  font-weight: 600;
+  margin-top: 4px;
+}
+
+.weather-state {
+  font-size: 16px;
+  font-weight: 700;
+  margin-top: 6px;
+}
+
+.feels-like {
+  font-size: 12px;
+  opacity: 0.75;
+  font-weight: 500;
+}
+
+/* 5. Metrics Footer */
+.weather-metrics {
+  display: flex;
+  justify-content: space-around;
+  border-top: 1px solid rgba(0, 0, 0, 0.06);
+  padding-top: 16px;
+}
+
+.metric-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
+
+.metric-item i {
+  font-size: 14px;
+  margin-bottom: 2px;
+  opacity: 0.8;
+}
+
+.metric-item .val {
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.metric-item .lbl {
+  font-size: 10px;
+  opacity: 0.65;
+  text-transform: uppercase;
+}
+
+/* 6. Dynamic Card Themes */
+.theme-sunny {
+  background: linear-gradient(180deg, #fef3c7 0%, #fde68a 100%);
+  color: #1e293b;
+}
+
+.theme-cloudy {
+  background: linear-gradient(180deg, #e0f2fe 0%, #bae6fd 100%);
+  color: #0369a1;
+}
+
+.theme-rainy {
+  background: linear-gradient(180deg, #e2e8f0 0%, #cbd5e1 100%);
+  color: #334155;
+}
+
+.theme-night-sky {
+  background: linear-gradient(180deg, #312e81 0%, #1e1b4b 100%);
+  color: #ffffff;
+}
+
+.theme-night-sky .weather-metrics {
+  border-top-color: rgba(255, 255, 255, 0.15);
+}

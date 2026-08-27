@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JavaScript Assignment - Objects & Constructors</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="container">
+    <header class="main-header">
+      <h1>JavaScript Assignment</h1>
+      <p>Objects, Property Checks & Population Record Form</p>
+    </header>
+
+    <!-- Question 1: Array of Objects Total Price -->
+    <section class="card">
+      <h2>Q1. Calculate Total Price of Items</h2>
+      <p class="subtitle">Calculates subtotal for each item and overall total price:</p>
+      <div class="output-box" id="q1Output"></div>
+    </section>
+
+    <!-- Question 2: Property Existence Check -->
+    <section class="card">
+      <h2>Q2. Object Property Existence Check</h2>
+      <p class="subtitle">Checks if <code>age</code>, <code>country</code>, <code>firstName</code>, and <code>lastName</code> exist in the user object:</p>
+      <div class="output-box" id="q2Output"></div>
+    </section>
+
+    <!-- Question 3: Constructor Function Records -->
+    <section class="card">
+      <h2>Q3. Constructor Function Demo</h2>
+      <p class="subtitle">Creating multiple student instances using a single constructor function:</p>
+      <div class="output-box" id="q3Output"></div>
+    </section>
+
+    <!-- Question 4: Population Survey Form (Local Storage) -->
+    <section class="card">
+      <h2>Q4. Area Population Survey System</h2>
+      <p class="subtitle">Enter citizen details (stored in localStorage):</p>
+
+      <form id="populationForm" class="survey-form">
+        <div class="form-group">
+          <label for="personName">Full Name</label>
+          <input type="text" id="personName" placeholder="Enter name" required>
+        </div>
+
+        <div class="form-group">
+          <label>Gender</label>
+          <div class="radio-group">
+            <label><input type="radio" name="gender" value="Male" required> Male</label>
+            <label><input type="radio" name="gender" value="Female"> Female</label>
+            <label><input type="radio" name="gender" value="Other"> Other</label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="personAddress">Address</label>
+          <input type="text" id="personAddress" placeholder="Enter street / area" required>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="personEducation">Education</label>
+            <select id="personEducation" required>
+              <option value="" disabled selected>Select Education</option>
+              <option value="Matriculation">Matriculation</option>
+              <option value="Intermediate">Intermediate</option>
+              <option value="Undergraduate (Bachelors)">Undergraduate (Bachelors)</option>
+              <option value="Postgraduate (Masters)">Postgraduate (Masters)</option>
+              <option value="PhD / Doctorate">PhD / Doctorate</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="personProfession">Profession</label>
+            <select id="personProfession" required>
+              <option value="" disabled selected>Select Profession</option>
+              <option value="Software Engineer">Software Engineer</option>
+              <option value="Teacher / Educator">Teacher / Educator</option>
+              <option value="Medical Professional">Medical Professional</option>
+              <option value="Business Owner">Business Owner</option>
+              <option value="Student">Student</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">Save Record</button>
+          <button type="button" class="btn btn-danger" id="clearAllRecords">Clear All Records</button>
+        </div>
+      </form>
+
+      <!-- Table of Records -->
+      <div class="table-wrapper">
+        <h3>Saved Citizen Records (<span id="recordCount">0</span>)</h3>
+        <table class="records-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Name</th>
+              <th>Gender</th>
+              <th>Address</th>
+              <th>Education</th>
+              <th>Profession</th>
+            </tr>
+          </thead>
+          <tbody id="recordsTableBody">
+            <!-- Records dynamically appended here -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

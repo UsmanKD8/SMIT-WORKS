@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Minimal Weather App</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Mobile Device Frame Container -->
+  <div class="mobile-frame">
+
+    <!-- Top Bar & Search -->
+    <header class="app-header">
+      <div class="location-container">
+        <div class="loc-row">
+          <i class="fa-solid fa-location-dot loc-icon"></i>
+          <span class="city-name" id="cityName">London</span>
+        </div>
+        <span class="date-text" id="currentDate">Mon, 20 March</span>
+      </div>
+      <button class="menu-btn" id="searchToggleBtn" title="Search City">
+        <i class="fa-solid fa-magnifying-glass"></i>
+      </button>
+    </header>
+
+    <!-- Slide-in Search Bar -->
+    <div class="search-overlay" id="searchOverlay">
+      <form id="searchForm">
+        <input type="text" id="cityInput" placeholder="Enter city name..." autocomplete="off">
+        <button type="submit"><i class="fa-solid fa-arrow-right"></i></button>
+      </form>
+    </div>
+
+    <!-- Weather Illustration / 3D Icon Area -->
+    <section class="weather-art">
+      <div class="icon-blob" id="weatherIconContainer">
+        <!-- SVG / FontAwesome Weather Art -->
+        <i class="fa-solid fa-sun weather-main-icon theme-sun" id="weatherMainIcon"></i>
+      </div>
+    </section>
+
+    <!-- Bottom Weather Card -->
+    <section class="bottom-card theme-sunny" id="bottomCard">
+      <div class="temperature-block">
+        <div class="temp-display">
+          <h1 id="tempDisplay">27</h1>
+          <span class="degree-symbol">°</span>
+        </div>
+        <p class="weather-state" id="weatherState">Sunny</p>
+        <span class="feels-like" id="feelsLike">Feels like 28°</span>
+      </div>
+
+      <!-- Detail Metrics / Forecast Bar -->
+      <div class="weather-metrics">
+        <div class="metric-item">
+          <i class="fa-solid fa-wind"></i>
+          <span class="val" id="windSpeed">4 km/h</span>
+          <span class="lbl">Wind</span>
+        </div>
+        <div class="metric-item">
+          <i class="fa-solid fa-droplet"></i>
+          <span class="val" id="humidity">81%</span>
+          <span class="lbl">Humidity</span>
+        </div>
+        <div class="metric-item">
+          <i class="fa-solid fa-eye"></i>
+          <span class="val" id="visibility">10 km</span>
+          <span class="lbl">Visibility</span>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

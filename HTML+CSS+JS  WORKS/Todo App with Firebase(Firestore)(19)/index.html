@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TaskFlow - Realtime Firestore Todo App</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <main class="app-card">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="logo">
+        <i class="fa-solid fa-square-check"></i>
+        <span>Task<strong>Flow</strong></span>
+      </div>
+      <div class="stats-badge" id="taskStats">0 / 0 Completed</div>
+    </header>
+
+    <!-- Create / Add Task Form -->
+    <form id="todoForm" class="todo-form">
+      <div class="input-wrapper">
+        <i class="fa-solid fa-plus input-icon"></i>
+        <input type="text" id="todoInput" placeholder="What needs to be done today?" autocomplete="off" required>
+      </div>
+      <button type="submit" class="btn btn-add">Add Task</button>
+    </form>
+
+    <!-- Filter Pills -->
+    <div class="filter-group">
+      <button class="filter-pill active" data-filter="all">All</button>
+      <button class="filter-pill" data-filter="active">Active</button>
+      <button class="filter-pill" data-filter="completed">Completed</button>
+    </div>
+
+    <!-- Live Sync Status Banner -->
+    <div class="sync-banner">
+      <span class="pulse-dot"></span>
+      <span id="syncText">Firestore Real-time Sync Active</span>
+    </div>
+
+    <!-- Loading State -->
+    <div class="loader" id="loader">
+      <div class="spinner"></div>
+      <span>Connecting to Firestore...</span>
+    </div>
+
+    <!-- Todo List Items Container (Read) -->
+    <ul class="todo-list" id="todoList"></ul>
+
+    <!-- Footer Controls -->
+    <footer class="app-footer">
+      <span id="pendingCount">0 items pending</span>
+      <button class="clear-btn" id="clearCompletedBtn">Clear Completed</button>
+    </footer>
+  </main>
+
+  <!-- Update / Edit Task Modal -->
+  <div class="modal-overlay" id="editModalOverlay">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3><i class="fa-solid fa-pen-to-square"></i> Edit Task</h3>
+        <button class="close-modal" id="closeEditModal"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <form id="editForm">
+        <input type="hidden" id="editTaskId">
+        <div class="modal-body">
+          <input type="text" id="editTaskInput" required>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" id="cancelEditBtn">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script type="module" src="script.js"></script>
+</body>
+</html>
