@@ -1,0 +1,13 @@
+body{font-family:Inter,Segoe UI,Roboto,system-ui,-apple-system,Segoe UI Emoji,Helvetica,Arial;sans-serif;margin:0;padding:0;background:#f6f8fa;color:#0b1220}
+header{background:#0b1220;color:#fff;padding:18px 24px}
+header h1{margin:0;font-size:18px}
+main{padding:18px 24px}
+.controls{margin-bottom:12px}
+#pat{width:60%;padding:8px;margin-right:8px}
+button{padding:8px 12px}
+.repo{background:#fff;border:1px solid #e1e4e8;padding:12px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center}
+.repo .meta{max-width:75%}
+.repo h3{margin:0 0 6px 0;font-size:16px}
+.repo p{margin:0;color:#586069}
+.repo .actions a{margin-left:8px;text-decoration:none;color:#0366d6}
+footer{padding:12px 24px;font-size:13px;color:#57606a}

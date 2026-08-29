@@ -1,73 +1,28 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>SMIT Works | Assignment Showcase</title>
-  <style>
-    :root { color-scheme: light; --ink: #17221d; --muted: #607067; --paper: #f4f1e8; --card: #fffdf7; --green: #176b53; --orange: #e17b45; --line: #d9ded4; }
-    * { box-sizing: border-box; }
-    body { margin: 0; color: var(--ink); background: radial-gradient(circle at 90% 0%, #dcebd8, transparent 34%), var(--paper); font-family: Georgia, serif; }
-    main { width: min(1080px, calc(100% - 32px)); margin: auto; padding: 56px 0 72px; }
-    header { display: flex; justify-content: space-between; gap: 24px; align-items: end; border-bottom: 1px solid var(--line); padding-bottom: 30px; }
-    .kicker { color: var(--orange); font: 700 12px/1.2 Arial, sans-serif; letter-spacing: 2px; text-transform: uppercase; }
-    h1 { max-width: 700px; margin: 10px 0 0; font-size: clamp(42px, 7vw, 78px); line-height: .95; font-weight: 500; }
-    .intro { max-width: 300px; color: var(--muted); font: 15px/1.6 Arial, sans-serif; }
-    section { margin-top: 42px; }
-    h2 { margin: 0 0 16px; font-size: 25px; font-weight: 500; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
-    article { display: flex; flex-direction: column; justify-content: space-between; min-height: 154px; padding: 22px; background: var(--card); border: 1px solid var(--line); border-radius: 6px; }
-    article strong { font-size: 20px; font-weight: 500; }
-    article p { margin: 9px 0 20px; color: var(--muted); font: 13px/1.45 Arial, sans-serif; }
-    a { color: var(--green); font: 700 13px Arial, sans-serif; text-decoration: none; }
-    a:hover { color: var(--orange); text-decoration: underline; }
-    footer { margin-top: 46px; color: var(--muted); font: 12px Arial, sans-serif; }
-    @media (max-width: 620px) { main { padding-top: 34px; } header { display: block; } .intro { margin-top: 20px; } }
-  </style>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>SMIT WORKS — Repo Launcher</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <header>
+    <h1>SMIT WORKS — Repo Launcher</h1>
+    <p>Owner: <strong>UsmanKD8</strong></p>
+  </header>
   <main>
-    <header>
-      <div><div class="kicker">SMIT Works / Portfolio</div><h1>Assignments, experiments, and interfaces.</h1></div>
-      <p class="intro">A single demo index for the HTML, CSS, JavaScript, and React work in this repository.</p>
-    </header>
-    <section>
-      <h2>HTML foundations</h2>
-      <div class="grid">
-        <article><strong>Chess Assignment</strong><p>HTML chessboard with piece assets.</p><a href="HTML%20WORKS/HTML-Chess-Assignment%202/HTML-Chess-Assignment/index.html">Open demo -></a></article>
-        <article><strong>Portfolio</strong><p>Personal portfolio pages and navigation.</p><a href="HTML%20WORKS/HTML-Portfolio-Assignment%201/portfolio/index.html">Open demo -></a></article>
-        <article><strong>SMIT Form</strong><p>Registration form assignment.</p><a href="HTML%20WORKS/HTML-SMIT-Form-Assignment%203/index.html">Open demo -></a></article>
-        <article><strong>Restaurant</strong><p>Restaurant page practice.</p><a href="HTML%20WORKS/restauraunt/index.html">Open demo -></a></article>
-      </div>
-    </section>
-    <section>
-      <h2>HTML + CSS</h2>
-      <div class="grid">
-        <article><strong>Etsy Front Page</strong><p>Marketplace-inspired responsive layout.</p><a href="HTML%2BCSS%20WORKS/Create%20Etsy%20Front%20Page/index.html">Open demo -></a></article>
-        <article><strong>Foodpanda Items</strong><p>Product cards and item layout.</p><a href="HTML%2BCSS%20WORKS/Foodpanda%20Items%20Box%20Clone/index.html">Open demo -></a></article>
-        <article><strong>Figo Clone</strong><p>Hackathon landing page clone.</p><a href="HTML%2BCSS%20WORKS/Hackathon%20(1st%20Module)%20Figo%20Clone/index.html">Open demo -></a></article>
-        <article><strong>Sidebar</strong><p>Sidebar navigation experiment.</p><a href="HTML%2BCSS%20WORKS/sidebar/index.html">Open demo -></a></article>
-      </div>
-    </section>
-    <section>
-      <h2>JavaScript applications</h2>
-      <div class="grid">
-        <article><strong>Text Editor</strong><p>Browser-based text editor assignment.</p><a href="HTML%2BCSS%2BJS%20%20WORKS/JavaScript%20Assignment%2012%20(Text%20Editor)/index.html">Open demo -></a></article>
-        <article><strong>Notes App</strong><p>Student notes with topics.</p><a href="HTML%2BCSS%2BJS%20%20WORKS/Notes%20for%20Each%20Student%20with%20Topics%20(16)/index.html">Open demo -></a></article>
-        <article><strong>Weather App</strong><p>Weather API interface.</p><a href="HTML%2BCSS%2BJS%20%20WORKS/Weather%20App%20,%20using%20open%20weather%20api(17)/index.html">Open demo -></a></article>
-        <article><strong>News App</strong><p>Promise and async/await practice.</p><a href="HTML%2BCSS%2BJS%20%20WORKS/News%20App%20using%20Promise%20and%20Async%20%20Await(18)/index.html">Open demo -></a></article>
-      </div>
-    </section>
-    <section>
-      <h2>React projects</h2>
-      <div class="grid">
-        <article><strong>Counter App</strong><p>Component and state practice. Source code is in the React assignment folder.</p><a href="HTML%2BCSS%2BJS%2BREACTJS%20%20%20WORKS/Create%20Button%20Component%20and%20Simple%20Counter%20App%20using%20React%20Js%20(Assignment%201)/my-app/">View project -></a></article>
-        <article><strong>Product Card</strong><p>Reusable product card component.</p><a href="HTML%2BCSS%2BJS%2BREACTJS%20%20%20WORKS/Create%20Product%20Card%20Component%20,%20it%20should%20accepet%20image%20,%20title%20and%20description%20as%20props%20(Assignment%202)/">View source -></a></article>
-        <article><strong>Students List</strong><p>Student list and form components.</p><a href="HTML%2BCSS%2BJS%2BREACTJS%20%20%20WORKS/Create%20Simple%20Students%20List%20with%20Name%20,%20Roll%20No%20,%20Father%20Name%20,%20etc%20(Assignment%203)/">View source -></a></article>
-        <article><strong>Product Filters</strong><p>Category, price filters, cart, and auth UI.</p><a href="HTML%2BCSS%2BJS%2BREACTJS%20%20%20WORKS/Filtering%20Data%20with%20React%20Category%20and%20Price%20Filters%20(Assignment%204)/">View source -></a></article>
-      </div>
-    </section>
-    <footer>Built from the SMIT WORKS repository · <a href="https://github.com/UsmanKD8/SMIT-WORKS">View all code on GitHub</a></footer>
+    <div class="controls">
+      <label for="pat">Personal Access Token (optional, paste to see private repos):</label>
+      <input id="pat" type="password" placeholder="ghp_xxx..." />
+      <button id="fetch">Fetch repos</button>
+      <small>Without a token this page will list public repos only.</small>
+    </div>
+    <div id="repo-list"></div>
   </main>
+  <footer>
+    <p>Hosted in <code>UsmanKD8/SMIT-WORKS</code>. After merging this branch enable GitHub Pages at <code>main/docs</code> or the repository root to publish the site at <code>https://usmankd8.github.io/SMIT-WORKS</code>.</p>
+  </footer>
+  <script src="script.js"></script>
 </body>
 </html>
